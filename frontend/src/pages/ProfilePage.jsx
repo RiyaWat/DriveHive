@@ -102,7 +102,6 @@ export default function ProfilePage() {
 
   return (
     <div className="max-w-5xl mx-auto p-4 sm:p-6 lg:p-8 pb-24" data-testid="profile-page">
-      {/* Banner */}
       <div className="relative h-32 sm:h-44 rounded-2xl overflow-hidden hive-stripes mb-[-48px]" />
 
       <div className="relative px-4 sm:px-6">
@@ -244,7 +243,6 @@ export default function ProfilePage() {
         )}
       </div>
 
-      {/* Posts grid */}
       <div className="mt-10 px-4 sm:px-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-display text-2xl font-bold uppercase tracking-tight">Garage</h2>

@@ -56,7 +56,6 @@ export function HiveLogo({ variant = "horizontal", className = "" }) {
     );
   }
 
-  // Horizontal (default) — compact for topbar
   return (
     <div className={`flex items-center gap-2 ${className}`}>
       <img

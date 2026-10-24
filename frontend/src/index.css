@@ -54,7 +54,7 @@ body {
   display: none;
 }
 
-/* Diagonal hive stripes (subtle bee-DNA accent) */
+/* Diagonal hive stripes */
 .hive-stripes {
   background-image: repeating-linear-gradient(
     -45deg,

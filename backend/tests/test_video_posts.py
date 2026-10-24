@@ -1,4 +1,4 @@
-"""Tests for video post + story video duration changes (iteration 8)."""
+"""Tests for video post + story video duration changes."""
 import os
 import uuid
 import pytest
@@ -17,7 +17,7 @@ def rider():
     return {"session": s, "user": r.json()}
 
 
-# ----- Posts: video media -----
+# Posts: video media
 def test_create_video_post_via_media_path(rider):
     s = rider["session"]
     fake_path = f"drivehive/test/{uuid.uuid4().hex}.mp4"
@@ -51,7 +51,6 @@ def test_create_video_post_via_media_path(rider):
     assert found is not None
     assert found["media_type"] == "video"
 
-    # Cleanup
     s.delete(f"{API}/posts/{pid}")
 
 
@@ -108,7 +107,7 @@ def test_caption_only_post(rider):
     s.delete(f"{API}/posts/{post['id']}")
 
 
-# ----- Stories: video still accepted (no behaviour change server-side) -----
+# Stories: video still accepted (no behaviour change server-side)
 def test_create_video_story(rider):
     s = rider["session"]
     fake_path = f"drivehive/test/{uuid.uuid4().hex}.mp4"

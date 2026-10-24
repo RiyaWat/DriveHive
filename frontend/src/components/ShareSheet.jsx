@@ -51,7 +51,6 @@ export function ShareSheet({ post, open, onClose, onShared }) {
     } catch {
       toast(shareUrl);
     }
-    // Count the share
     try {
       const { data } = await api.post(`/posts/${post.id}/share`);
       onShared && onShared(data.shares);
@@ -70,7 +69,7 @@ export function ShareSheet({ post, open, onClose, onShared }) {
       );
       const ok = results.filter((r) => r.status === "fulfilled").length;
       if (ok > 0) {
-        // Count one share on the post (not one per recipient — feels right)
+        // Count one share on the post, not one per recipient
         try {
           const { data } = await api.post(`/posts/${post.id}/share`);
           onShared && onShared(data.shares);
@@ -105,7 +104,6 @@ export function ShareSheet({ post, open, onClose, onShared }) {
           </button>
         </div>
 
-        {/* Post preview */}
         <div className="flex items-center gap-3 px-5 py-3 bg-[#FAFAFA] border-b border-[#E4E4E7]">
           {post.media_type === "video" && (post.media_path || post.image_path) ? (
             <video
@@ -130,7 +128,6 @@ export function ShareSheet({ post, open, onClose, onShared }) {
           </div>
         </div>
 
-        {/* Copy link pill */}
         <div className="px-5 py-3 border-b border-[#E4E4E7]">
           <button
             onClick={copyLink}
@@ -146,7 +143,6 @@ export function ShareSheet({ post, open, onClose, onShared }) {
           </button>
         </div>
 
-        {/* Connections picker */}
         <div className="px-5 pt-3 pb-2 flex items-center justify-between gap-2">
           <p className="text-[11px] uppercase tracking-wider font-bold text-zinc-500">
             Send to your crew
@@ -212,7 +208,6 @@ export function ShareSheet({ post, open, onClose, onShared }) {
           )}
         </div>
 
-        {/* Footer */}
         <div className="border-t border-[#E4E4E7] p-3 flex items-center justify-between">
           <p className="text-xs text-zinc-500">
             {selected.size > 0

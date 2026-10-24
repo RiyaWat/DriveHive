@@ -33,7 +33,7 @@ def mike():
     return {"session": s, "user": r.json()}
 
 
-# -------- Auth --------
+# Auth
 def test_login_invalid():
     r = requests.post(f"{API}/auth/login", json={"email": "rider@drivehive.com", "password": "wrong"})
     assert r.status_code == 401
@@ -76,7 +76,7 @@ def test_logout(rider):
     assert r.status_code == 200
 
 
-# -------- Mechanics --------
+# Mechanics
 def test_mechanics_only_mechanics(rider):
     r = rider["session"].get(f"{API}/mechanics")
     assert r.status_code == 200
@@ -88,7 +88,7 @@ def test_mechanics_only_mechanics(rider):
     assert {"mike@drivehive.com", "sara@drivehive.com", "leo@drivehive.com"}.issubset(emails)
 
 
-# -------- Posts CRUD --------
+# Posts CRUD
 def test_post_create_feed_like_delete(rider):
     s = rider["session"]
     r = s.post(f"{API}/posts", json={"caption": "TEST_post hello", "image_path": ""})
@@ -124,7 +124,7 @@ def test_delete_others_post_forbidden(rider, mike):
     rider["session"].delete(f"{API}/posts/{pid}")
 
 
-# -------- Stories --------
+# Stories
 def test_stories_create_list(rider):
     s = rider["session"]
     r = s.post(f"{API}/stories", json={"media_path": "drivehive/test/story.jpg", "media_type": "image"})
@@ -134,7 +134,7 @@ def test_stories_create_list(rider):
     assert isinstance(r.json(), list)
 
 
-# -------- Events --------
+# Events
 def test_event_create_list_delete(rider):
     s = rider["session"]
     r = s.post(f"{API}/events", json={"title": "TEST_meet", "description": "d", "location": "LA", "starts_at": "2026-06-01T10:00:00Z"})
@@ -147,7 +147,7 @@ def test_event_create_list_delete(rider):
     assert r.status_code == 200
 
 
-# -------- Messages --------
+# Messages
 def test_messages_flow(rider, mike):
     s = rider["session"]
     mike_id = mike["user"]["id"]
@@ -162,7 +162,7 @@ def test_messages_flow(rider, mike):
     assert isinstance(r.json(), list)
 
 
-# -------- Users / Profile --------
+# Users / Profile
 def test_get_user_and_patch_me(rider):
     s = rider["session"]
     uid = rider["user"]["id"]
@@ -178,7 +178,7 @@ def test_get_user_and_patch_me(rider):
     assert r.json()["bio"] == "TEST_bio updated"
 
 
-# -------- Upload --------
+# Upload
 def test_upload_image(rider):
     s = rider["session"]
     # Minimal PNG
@@ -189,7 +189,6 @@ def test_upload_image(rider):
     assert r.status_code == 200, r.text
     data = r.json()
     assert "path" in data and "url" in data
-    # GET file back
     r2 = requests.get(f"{BASE_URL}{data['url']}")
     assert r2.status_code == 200
     assert r2.content == png
@@ -203,11 +202,10 @@ def test_upload_rejects_non_image(rider):
     assert r.status_code == 400
 
 
-# -------- Comments --------
+# Comments
 def test_comments_create_list_and_notification(rider, mike):
     rs = rider["session"]
     ms = mike["session"]
-    # rider creates a post
     r = rs.post(f"{API}/posts", json={"caption": "TEST_comment_target"})
     assert r.status_code == 200
     pid = r.json()["id"]
@@ -215,12 +213,10 @@ def test_comments_create_list_and_notification(rider, mike):
     # mike marks notifs read first to simplify check
     ms.post(f"{API}/notifications/read")
 
-    # empty list
     r = rs.get(f"{API}/posts/{pid}/comments")
     assert r.status_code == 200
     assert r.json() == []
 
-    # mike comments on rider's post
     r = ms.post(f"{API}/posts/{pid}/comments", json={"text": "TEST_nice_post"})
     assert r.status_code == 200, r.text
     c = r.json()
@@ -232,7 +228,6 @@ def test_comments_create_list_and_notification(rider, mike):
     r = ms.post(f"{API}/posts/{pid}/comments", json={"text": "   "})
     assert r.status_code == 400
 
-    # rider sees the comment
     r = rs.get(f"{API}/posts/{pid}/comments")
     assert r.status_code == 200
     items = r.json()
@@ -246,7 +241,6 @@ def test_comments_create_list_and_notification(rider, mike):
     assert any(n["type"] == "comment" and n["entity_id"] == pid and
                n.get("from_user", {}).get("email") == "mike@drivehive.com" for n in notifs)
 
-    # cleanup
     rs.delete(f"{API}/posts/{pid}")
 
 
@@ -255,7 +249,7 @@ def test_comment_on_missing_post(rider):
     assert r.status_code == 404
 
 
-# -------- Follows --------
+# Follows
 def test_follow_unfollow_stats_and_notification(rider, mike):
     rs = rider["session"]
     ms = mike["session"]
@@ -269,7 +263,6 @@ def test_follow_unfollow_stats_and_notification(rider, mike):
     r = rs.post(f"{API}/users/{rider_id}/follow")
     assert r.status_code == 400
 
-    # follow
     r = rs.post(f"{API}/users/{mike_id}/follow")
     assert r.status_code == 200
     assert r.json()["following"] is True
@@ -298,7 +291,6 @@ def test_follow_unfollow_stats_and_notification(rider, mike):
     assert any(n["type"] == "follow" and n.get("from_user", {}).get("email") == "rider@drivehive.com"
                for n in notifs)
 
-    # unfollow
     r = rs.delete(f"{API}/users/{mike_id}/follow")
     assert r.status_code == 200
     assert r.json()["following"] is False
@@ -312,7 +304,7 @@ def test_follow_missing_user(rider):
     assert r.status_code == 404
 
 
-# -------- Like notification --------
+# Like notification
 def test_like_creates_notification_only_on_like(rider, mike):
     rs = rider["session"]
     ms = mike["session"]
@@ -326,8 +318,6 @@ def test_like_creates_notification_only_on_like(rider, mike):
     # mike likes -> rider should get notification
     r = ms.post(f"{API}/posts/{pid}/like")
     assert r.status_code == 200
-    # NOTE: server.py doesn't appear to call create_notification on like;
-    # this test asserts current behavior expected by the spec.
     r = rs.get(f"{API}/notifications")
     has_like = any(n["type"] == "like" and n["entity_id"] == pid and
                    n.get("from_user", {}).get("email") == "mike@drivehive.com"
@@ -340,7 +330,7 @@ def test_like_creates_notification_only_on_like(rider, mike):
     assert has_like, "Like did not create a 'like' notification for the post author"
 
 
-# -------- Messages notification --------
+# Messages notification
 def test_message_creates_notification(rider, mike):
     rs = rider["session"]
     ms = mike["session"]
@@ -353,7 +343,7 @@ def test_message_creates_notification(rider, mike):
                for n in r.json())
 
 
-# -------- Notifications list/read --------
+# Notifications list/read
 def test_notifications_sorted_and_read(rider, mike):
     rs = rider["session"]
     # generate a couple of notifications: mike follows rider, then unfollows
@@ -372,7 +362,6 @@ def test_notifications_sorted_and_read(rider, mike):
     for n in notifs:
         assert "from_user" in n
 
-    # mark all read
     r = rs.post(f"{API}/notifications/read")
     assert r.status_code == 200
     r = rs.get(f"{API}/notifications")
@@ -381,15 +370,13 @@ def test_notifications_sorted_and_read(rider, mike):
     ms.delete(f"{API}/users/{rider_id}/follow")
 
 
-# -------- Search --------
+# Search
 def test_search_users_and_posts(rider):
     s = rider["session"]
-    # create an identifiable post
     unique = f"TEST_search_{uuid.uuid4().hex[:6]}"
     r = s.post(f"{API}/posts", json={"caption": f"hello {unique} world"})
     pid = r.json()["id"]
 
-    # empty q
     r = s.get(f"{API}/search", params={"q": ""})
     assert r.status_code == 200
     assert r.json() == {"users": [], "posts": []}

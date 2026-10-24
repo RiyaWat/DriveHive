@@ -33,7 +33,7 @@ def mike():
     return {"s": s, "u": u}
 
 
-# ---- Packages ----
+# Packages
 def test_packages_list_unauth():
     r = requests.get(f"{API}/payments/packages")
     assert r.status_code == 401
@@ -53,7 +53,7 @@ def test_packages_list_returns_two(rider):
     assert by_id["boost_30d"]["days"] == 30
 
 
-# ---- Boost checkout: ownership + validation ----
+# Boost checkout: ownership + validation
 @pytest.fixture
 def rider_event(rider):
     s = rider["s"]
@@ -143,7 +143,7 @@ def test_payment_status_other_user_403(rider_event, rider, mike):
     assert r2.status_code == 403
 
 
-# ---- Featured ordering + is_featured flag ----
+# Featured ordering + is_featured flag
 @pytest.mark.asyncio
 async def test_featured_event_sorts_first_and_flag(rider):
     """Directly set featured_until on a TEST event and assert ordering + is_featured=true."""
@@ -183,7 +183,7 @@ async def test_featured_event_sorts_first_and_flag(rider):
         client.close()
 
 
-# ---- Unique index on session_id ----
+# Unique index on session_id
 @pytest.mark.asyncio
 async def test_payment_transactions_unique_session_id_index():
     client = AsyncIOMotorClient(MONGO_URL)

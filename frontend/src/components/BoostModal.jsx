@@ -49,7 +49,6 @@ export function BoostModal({ event, open, onClose, onBoosted }) {
         package_id: selected,
         origin_url: window.location.origin,
       });
-      // Hard redirect to Stripe Checkout
       window.location.href = data.url;
     } catch (e) {
       setErr(formatApiErrorDetail(e.response?.data?.detail) || e.message);

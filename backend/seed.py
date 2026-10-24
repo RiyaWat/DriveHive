@@ -108,7 +108,7 @@ async def seed_demo_data(db, hash_password) -> None:
     now = datetime.now(timezone.utc)
     ids = {}
 
-    # --- users -------------------------------------------------------------
+    # users
     demo = await db.users.find_one({"email": DEMO_EMAIL})
     if not demo:
         demo = {
@@ -134,7 +134,7 @@ async def seed_demo_data(db, hash_password) -> None:
             await db.users.insert_one(u)
         ids[key] = u["id"]
 
-    # --- follows -----------------------------------------------------------
+    # follows
     for a, b in FOLLOWS:
         await db.follows.update_one(
             {"follower_id": ids[a], "following_id": ids[b]},
@@ -142,7 +142,7 @@ async def seed_demo_data(db, hash_password) -> None:
             upsert=True,
         )
 
-    # --- posts + comments --------------------------------------------------
+    # posts + comments
     for pid, author, img, caption, hours, liked_by, comments in POSTS:
         created = now - timedelta(hours=hours)
         if not await db.posts.find_one({"id": pid}, {"_id": 1}):
@@ -159,7 +159,7 @@ async def seed_demo_data(db, hash_password) -> None:
                 upsert=True,
             )
 
-    # --- events (always in the future) ---------------------------------------
+    # events (always in the future)
     for eid, host, title, loc, days, img, desc, featured in EVENTS:
         starts = (now + timedelta(days=days)).replace(hour=14, minute=0, second=0, microsecond=0)
         ev = await db.events.find_one({"id": eid})
@@ -176,7 +176,7 @@ async def seed_demo_data(db, hash_password) -> None:
                 await db.events.update_one({"id": eid}, {"$set": {
                     "featured_until": _iso(now + timedelta(days=7)), "featured_by": ids[host]}})
 
-    # --- stories (kept inside their 24h window) ------------------------------
+    # stories (kept inside their 24h window)
     for sid, author, img, minutes in STORIES:
         st = await db.stories.find_one({"id": sid})
         created = now - timedelta(minutes=minutes)
@@ -187,7 +187,7 @@ async def seed_demo_data(db, hash_password) -> None:
                 "created_at": _iso(created), "expires_at": _iso(created + timedelta(hours=24)),
             }}, upsert=True)
 
-    # --- a DM thread with a mechanic --------------------------------------
+    # a DM thread with a mechanic
     for mid, a, b, text, minutes in MESSAGES:
         x, y = ids[a], ids[b]
         await db.messages.update_one({"id": mid}, {"$setOnInsert": {

@@ -1,4 +1,4 @@
-"""Iteration 6 tests: video uploads, stories (media_path/media_type, view/like),
+"""Video uploads, stories (media_path/media_type, view/like),
 post share, /users/me/connections, story listing & ordering, backward compat."""
 import os
 import io
@@ -56,7 +56,7 @@ def _fake_mp4_bytes():
     return body
 
 
-# -------- Upload: image still works, returns media_type='image' --------
+# Upload: image still works, returns media_type='image'
 def test_upload_image_returns_media_type_image(rider):
     s = rider["session"]
     files = {"file": ("t.png", io.BytesIO(_png_bytes()), "image/png")}
@@ -68,7 +68,7 @@ def test_upload_image_returns_media_type_image(rider):
     assert data.get("media_type") == "image"
 
 
-# -------- Upload: mp4 video accepted, returns media_type='video' --------
+# Upload: mp4 video accepted, returns media_type='video'
 def test_upload_video_mp4(rider):
     s = rider["session"]
     payload = _fake_mp4_bytes()
@@ -79,7 +79,6 @@ def test_upload_video_mp4(rider):
     data = r.json()
     assert data.get("media_type") == "video"
     assert data["path"].endswith(".mp4")
-    # GET file back
     r2 = requests.get(f"{BASE_URL}{data['url']}")
     assert r2.status_code == 200
     return data
@@ -93,7 +92,7 @@ def test_upload_rejects_unsupported_ext(rider):
     assert r.status_code == 400
 
 
-# -------- Stories: create video story --------
+# Stories: create video story
 def test_create_video_story(rider):
     s = rider["session"]
     r = s.post(f"{API}/stories", json={"media_path": "drivehive/test/clip.mp4", "media_type": "video"})
@@ -105,11 +104,10 @@ def test_create_video_story(rider):
     assert data["viewed_by"] == []
 
 
-# -------- Stories: view + has_unviewed grouping --------
+# Stories: view + has_unviewed grouping
 def test_stories_grouping_unviewed_first_and_view_marks_seen(rider, mike):
     rs = rider["session"]
     ms = mike["session"]
-    # Rider creates a fresh story
     r = rs.post(f"{API}/stories", json={"media_path": "drivehive/test/s1.jpg", "media_type": "image"})
     assert r.status_code == 200
     story_id = r.json()["id"]
@@ -130,7 +128,6 @@ def test_stories_grouping_unviewed_first_and_view_marks_seen(rider, mike):
         else:
             seen_viewed = True
 
-    # Mike views rider's story
     r = ms.post(f"{API}/stories/{story_id}/view")
     assert r.status_code == 200
     assert r.json()["ok"] is True
@@ -149,17 +146,15 @@ def test_stories_grouping_unviewed_first_and_view_marks_seen(rider, mike):
     assert mike["user"]["id"] in target.get("viewed_by", [])
 
 
-# -------- Stories: like toggling + notification on like only --------
+# Stories: like toggling + notification on like only
 def test_story_like_toggle_and_notification(rider, mike):
     rs = rider["session"]
     ms = mike["session"]
     r = rs.post(f"{API}/stories", json={"media_path": "drivehive/test/s2.jpg", "media_type": "image"})
     sid = r.json()["id"]
 
-    # Rider clears notifications
     rs.post(f"{API}/notifications/read")
 
-    # Mike likes
     r = ms.post(f"{API}/stories/{sid}/like")
     assert r.status_code == 200
     body = r.json()
@@ -202,7 +197,7 @@ def test_story_view_404(rider):
     assert r.status_code == 404
 
 
-# -------- Backward compat: legacy stories with image_path (no media_path) --------
+# Backward compat: legacy stories with image_path (no media_path)
 def test_legacy_story_image_path_compat():
     """Insert a doc directly in mongo with image_path only and verify GET /stories returns it
     with media_path filled in and media_type='image'. Skipped if pymongo not available."""
@@ -250,7 +245,7 @@ def test_legacy_story_image_path_compat():
         client.close()
 
 
-# -------- Post share --------
+# Post share
 def test_post_share_increments_and_notifies(rider, mike):
     rs = rider["session"]
     ms = mike["session"]
@@ -259,7 +254,6 @@ def test_post_share_increments_and_notifies(rider, mike):
 
     rs.post(f"{API}/notifications/read")
 
-    # Mike shares
     r = ms.post(f"{API}/posts/{pid}/share")
     assert r.status_code == 200, r.text
     assert r.json()["shares"] == 1
@@ -283,7 +277,7 @@ def test_share_404(rider):
     assert r.status_code == 404
 
 
-# -------- Connections --------
+# Connections
 def test_connections_dedup_sorted_excludes_self(rider, mike, sara):
     rs = rider["session"]
     ms = mike["session"]
@@ -292,7 +286,6 @@ def test_connections_dedup_sorted_excludes_self(rider, mike, sara):
     mike_id = mike["user"]["id"]
     sara_id = sara["user"]["id"]
 
-    # Rider follows mike
     rs.delete(f"{API}/users/{mike_id}/follow")
     rs.delete(f"{API}/users/{sara_id}/follow")
     ms.delete(f"{API}/users/{rider_id}/follow")
@@ -316,7 +309,6 @@ def test_connections_dedup_sorted_excludes_self(rider, mike, sara):
     names = [u.get("name", "") for u in items]
     assert names == sorted(names)
 
-    # Cleanup
     rs.delete(f"{API}/users/{mike_id}/follow")
     rs.delete(f"{API}/users/{sara_id}/follow")
     ms.delete(f"{API}/users/{rider_id}/follow")

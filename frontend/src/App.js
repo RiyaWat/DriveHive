@@ -56,7 +56,6 @@ function ProtectedLayout() {
         />
       </main>
 
-      {/* FAB */}
       <button
         onClick={onCreate}
         data-testid="fab-create-btn"

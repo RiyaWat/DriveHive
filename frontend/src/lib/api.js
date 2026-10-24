@@ -3,12 +3,10 @@ import axios from "axios";
 const BACKEND_URL = (process.env.REACT_APP_BACKEND_URL || "").replace(/\/+$/, "");
 export const API_BASE = `${BACKEND_URL}/api`;
 
-// ---------------------------------------------------------------------------
 // Auth token
 // The backend also sets httpOnly cookies, but when the frontend (vercel.app) and
 // the API (onrender.com) are different sites, iPhone Safari blocks those cookies.
 // So we keep the access token the API returns and send it as a Bearer header.
-// ---------------------------------------------------------------------------
 const TOKEN_KEY = "drivehive_token";
 
 export function getToken() {
@@ -34,12 +32,10 @@ export const api = axios.create({
   headers: { "Content-Type": "application/json" },
 });
 
-// ---------------------------------------------------------------------------
 // "Waking up the server" support
 // The free Render instance sleeps after ~15 min idle; the first request then takes
 // ~30-60 s. If a request is slow (or the network drops while it boots) we tell the
 // UI so it can show a friendly banner instead of looking broken, and retry.
-// ---------------------------------------------------------------------------
 const SLOW_MS = 3500;
 const MAX_RETRIES = 6;
 let pending = 0;

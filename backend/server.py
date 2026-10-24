@@ -27,9 +27,7 @@ from stripe_checkout import (
 from storage import init_storage, put_object, get_object, APP_NAME
 from seed import seed_demo_data, seed_test_accounts, DEMO_EMAIL
 
-# -----------------------------------------------------------------------------
 # DB / Logging
-# -----------------------------------------------------------------------------
 MONGO_URL = os.environ["MONGO_URL"]
 DB_NAME = os.environ["DB_NAME"]
 client = AsyncIOMotorClient(MONGO_URL)
@@ -38,9 +36,7 @@ db = client[DB_NAME]
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 logger = logging.getLogger("drivehive")
 
-# -----------------------------------------------------------------------------
 # Auth helpers
-# -----------------------------------------------------------------------------
 JWT_ALGORITHM = "HS256"
 
 
@@ -123,9 +119,7 @@ async def get_current_user(request: Request) -> dict:
         raise HTTPException(status_code=401, detail="Invalid token")
 
 
-# -----------------------------------------------------------------------------
 # Models
-# -----------------------------------------------------------------------------
 class RegisterReq(BaseModel):
     email: EmailStr
     password: str = Field(min_length=6)
@@ -199,9 +193,7 @@ class ProfileUpdate(BaseModel):
     avatar_url: Optional[str] = None
 
 
-# -----------------------------------------------------------------------------
 # App
-# -----------------------------------------------------------------------------
 app = FastAPI()
 api = APIRouter(prefix="/api")
 
@@ -214,7 +206,7 @@ def conversation_id(a: str, b: str) -> str:
     return ":".join(sorted([a, b]))
 
 
-# ---------------------- Auth ----------------------
+# Auth
 @api.post("/auth/register")
 async def register(req: RegisterReq, response: Response):
     email = req.email.lower()
@@ -295,7 +287,7 @@ async def me(user: dict = Depends(get_current_user)):
     return user
 
 
-# ---------------------- Files / Storage ----------------------
+# Files / Storage
 @api.post("/upload")
 async def upload_file(file: UploadFile = File(...), user: dict = Depends(get_current_user)):
     ext = (file.filename.rsplit(".", 1)[-1] if file.filename and "." in file.filename else "bin").lower()
@@ -340,7 +332,7 @@ async def download_file(path: str):
     return FastAPIResponse(content=data, media_type=record.get("content_type") or content_type)
 
 
-# ---------------------- Users / Profile ----------------------
+# Users / Profile
 async def public_user(uid: str) -> Optional[dict]:
     u = await db.users.find_one({"id": uid}, {"_id": 0, "password_hash": 0})
     return u
@@ -368,7 +360,7 @@ async def list_mechanics(_u: dict = Depends(get_current_user)):
     return items
 
 
-# ---------------------- Posts ----------------------
+# Posts
 @api.post("/posts")
 async def create_post(req: PostCreate, user: dict = Depends(get_current_user)):
     media_path = req.media_path or req.image_path or ""
@@ -455,7 +447,7 @@ async def delete_post(post_id: str, user: dict = Depends(get_current_user)):
     return {"ok": True}
 
 
-# ---------------------- Stories ----------------------
+# Stories
 @api.post("/stories")
 async def create_story(req: StoryCreate, user: dict = Depends(get_current_user)):
     doc = {
@@ -523,7 +515,7 @@ async def like_story(story_id: str, user: dict = Depends(get_current_user)):
     return {"likes": list(likes), "liked": liked_now}
 
 
-# ---------------------- Events ----------------------
+# Events
 @api.post("/events")
 async def create_event(req: EventCreate, user: dict = Depends(get_current_user)):
     doc = {
@@ -568,7 +560,7 @@ async def delete_event(event_id: str, user: dict = Depends(get_current_user)):
     return {"ok": True}
 
 
-# ---------------------- Messages ----------------------
+# Messages
 @api.post("/messages")
 async def send_message(req: MessageCreate, user: dict = Depends(get_current_user)):
     target = await db.users.find_one({"id": req.to_user_id})
@@ -616,7 +608,7 @@ async def get_thread(other_user_id: str, user: dict = Depends(get_current_user))
     return msgs
 
 
-# ---------------------- Notifications ----------------------
+# Notifications
 async def create_notification(user_id: str, from_user_id: str, ntype: str, entity_id: str = "", text: str = ""):
     if user_id == from_user_id:
         return
@@ -651,7 +643,7 @@ async def mark_notifications_read(user: dict = Depends(get_current_user)):
     return {"ok": True}
 
 
-# ---------------------- Comments ----------------------
+# Comments
 @api.get("/posts/{post_id}/comments")
 async def list_comments(post_id: str, _u: dict = Depends(get_current_user)):
     comments = await db.comments.find({"post_id": post_id}, {"_id": 0}).sort("created_at", 1).to_list(500)
@@ -684,7 +676,7 @@ async def add_comment(post_id: str, req: CommentCreate, user: dict = Depends(get
     return doc
 
 
-# ---------------------- Follows ----------------------
+# Follows
 @api.post("/users/{user_id}/follow")
 async def follow_user(user_id: str, user: dict = Depends(get_current_user)):
     if user_id == user["id"]:
@@ -733,7 +725,7 @@ async def list_connections(user: dict = Depends(get_current_user)):
     return users
 
 
-# ---------------------- Search ----------------------
+# Search
 @api.get("/search")
 async def search(q: str = Query(""), _u: dict = Depends(get_current_user)):
     q = (q or "").strip()
@@ -754,7 +746,7 @@ async def search(q: str = Query(""), _u: dict = Depends(get_current_user)):
 
 
 
-# ---------------------- Payments / Feature boost ----------------------
+# Payments / Feature boost
 STRIPE_API_KEY = os.environ.get("STRIPE_API_KEY", "")
 
 
@@ -955,9 +947,7 @@ async def stripe_webhook(request: Request):
 
 
 
-# -----------------------------------------------------------------------------
 # Startup
-# -----------------------------------------------------------------------------
 async def seed_admin():
     """Only create an admin when BOTH ADMIN_EMAIL and ADMIN_PASSWORD are set.
     No default admin password ships with the app."""

@@ -34,7 +34,6 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen grid lg:grid-cols-2">
-      {/* Left visual */}
       <div className="relative bg-black overflow-hidden hidden lg:flex items-center justify-center p-10">
         <div className="absolute inset-0 hive-stripes opacity-10" />
         <div className="relative z-10 max-w-lg">
@@ -64,7 +63,6 @@ export default function LoginPage() {
         </div>
       </div>
 
-      {/* Right form */}
       <div className="flex items-center justify-center p-6 sm:p-10 bg-white">
         <div className="w-full max-w-md">
           <div className="lg:hidden mb-8">

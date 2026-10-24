@@ -78,7 +78,6 @@ export function StoryViewer({ open, groups, startGroupIndex = 0, onClose, curren
     // eslint-disable-next-line
   }, [open, story?.id, paused, isVideo]);
 
-  // Video play/pause wiring
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
@@ -163,7 +162,6 @@ export function StoryViewer({ open, groups, startGroupIndex = 0, onClose, curren
         className="relative w-full max-w-[460px] h-full sm:h-[92vh] sm:rounded-2xl overflow-hidden bg-black shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Progress bars */}
         <div className="absolute top-0 left-0 right-0 z-20 flex gap-1 p-2">
           {group.stories.map((s, idx) => {
             const w =
@@ -176,7 +174,6 @@ export function StoryViewer({ open, groups, startGroupIndex = 0, onClose, curren
           })}
         </div>
 
-        {/* Header */}
         <div className="absolute top-4 left-0 right-0 z-20 flex items-center justify-between px-4 pt-2">
           <div className="flex items-center gap-2">
             <Avatar user={group.user} size={32} />
@@ -205,7 +202,6 @@ export function StoryViewer({ open, groups, startGroupIndex = 0, onClose, curren
           </div>
         </div>
 
-        {/* Media */}
         <div className="absolute inset-0 flex items-center justify-center">
           {isVideo ? (
             <video
@@ -229,7 +225,6 @@ export function StoryViewer({ open, groups, startGroupIndex = 0, onClose, curren
           )}
         </div>
 
-        {/* Tap zones */}
         <button
           className="absolute left-0 top-16 bottom-20 w-1/3 z-10"
           onClick={prev}
@@ -243,7 +238,6 @@ export function StoryViewer({ open, groups, startGroupIndex = 0, onClose, curren
           aria-label="Next"
         />
 
-        {/* Desktop nav arrows */}
         {(gi > 0 || si > 0) && (
           <button
             onClick={prev}
@@ -261,7 +255,6 @@ export function StoryViewer({ open, groups, startGroupIndex = 0, onClose, curren
           </button>
         )}
 
-        {/* Footer */}
         <div className="absolute bottom-0 left-0 right-0 z-20 p-4 flex items-center gap-3 bg-gradient-to-t from-black/70 to-transparent">
           <button
             onClick={toggleLike}
