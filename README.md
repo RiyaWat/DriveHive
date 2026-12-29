@@ -1,10 +1,8 @@
 <div align="center">
 
-# 🐝 DriveHive
+# DriveHive
 
-**The social hive for car enthusiasts.**
-
-Post your build. Find the next meet. Get straight answers from real mechanics.
+A social app for car enthusiasts to share builds, find meets, and message mechanics.
 
 [![React](https://img.shields.io/badge/React-19-000?logo=react&logoColor=FACC15)](https://react.dev)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110-000?logo=fastapi&logoColor=FACC15)](https://fastapi.tiangolo.com)
@@ -18,7 +16,7 @@ Post your build. Find the next meet. Get straight answers from real mechanics.
 
 ## What is it?
 
-I built DriveHive because car people deserve a place made for them: post your build, find the next meet, and ask a real mechanic when something sounds wrong. It's a full-stack social network with a black / yellow / white "bee hive" look on top of an Instagram-style feed. Here's what I built into it:
+DriveHive is a full-stack social app built around a photo and video feed. Users can post their builds, host meets, and contact mechanics. The app uses a black and yellow theme.
 
 - 🏁 **Live feed** of builds and meet recaps from other riders
 - 📸 **Stories** (photos + videos) that auto-expire in 24 hours, with an in-app Instagram-style viewer
@@ -31,18 +29,18 @@ I built DriveHive because car people deserve a place made for them: post your bu
 
 ## Live demo
 
-**▶ Try it:** [drivehive-ten.vercel.app](https://drivehive-ten.vercel.app)
+**Live site:** [drivehive-ten.vercel.app](https://drivehive-ten.vercel.app)
 
-Tap **Try the demo** on the login screen and you're in, no sign-up. I set up the demo account with sample builds, upcoming meets, stories and a mechanic DM thread, and the app re-seeds them whenever the server restarts, so it never looks empty.
+Select **Try the demo** on the login screen to explore without signing up. The demo account includes sample posts, meets, stories, and a mechanic conversation. Demo data is seeded when the server starts.
 
 | Demo login | |
 |---|---|
 | Email | `demo@drivehive.app` |
 | Password | `drivehive-demo` |
 
-> I host the API on a free server that sleeps when nobody's using it. The first visit after a quiet spell shows a "waking up the server (~30s)" banner, then everything is fast.
+> The free API host may sleep during inactivity. The first request can take around 30 seconds while the server starts.
 >
-> Boost payments run in **demo mode** unless a Stripe test key is configured, so nobody can be charged.
+> Boost payments run in **demo mode** unless a Stripe test key is configured, and uses the demo payment flow.
 
 ---
 
@@ -253,10 +251,10 @@ All endpoints are prefixed with `/api`. Login, register and demo responses inclu
   [Parking deck](https://commons.wikimedia.org/wiki/File:FIRST_ONES_HERE_(Unsplash).jpg) by Martin Sanchez (CC0) ·
   [Civic Type R at Osaka Auto Messe](https://commons.wikimedia.org/wiki/File:Osaka_Auto_Messe_2018_(426)_-_Honda_CIVIC_TYPE_R_(DBA-FK8).jpg) by Tokumeigakarinoaoshima (CC BY-SA 4.0) ·
   [BMW M3 E30](https://commons.wikimedia.org/wiki/File:BMW_M3_(E30)_of_Peter_Brock_at_the_2025_Adelaide_Grand_Final.jpg) by Yu Chu Chin (CC BY-SA 4.0)
-- Designed and built by me, Ry Reign
+- Project by Ry Reign
 
 ---
 
 ## License
 
-MIT. Do whatever you want with it — just don't rip off the hive. 🐝
+MIT.
