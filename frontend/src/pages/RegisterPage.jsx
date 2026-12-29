@@ -34,8 +34,8 @@ export default function RegisterPage() {
     <div className="min-h-screen flex items-center justify-center p-6 bg-white">
       <div className="w-full max-w-md">
         <HiveLogo />
-        <h2 className="font-display text-4xl font-bold tracking-tight mt-8">Join the hive.</h2>
-        <p className="text-zinc-600 mt-2">Real enthusiasts, real builds, real mechanics.</p>
+        <h2 className="font-display text-4xl font-bold tracking-tight mt-8">Create an account.</h2>
+        <p className="text-zinc-600 mt-2">Choose how you’ll use DriveHive.</p>
 
         <div className="mt-6 inline-flex p-1 bg-[#FAFAFA] border border-[#E4E4E7] rounded-full">
           <button
@@ -102,7 +102,7 @@ export default function RegisterPage() {
             value={form.bio}
             onChange={(e) => update("bio", e.target.value)}
             className="hive-input min-h-[80px] resize-none"
-            placeholder="Tell the hive about yourself…"
+            placeholder="Tell us a little about yourself…"
           />
           {err && (
             <p className="text-sm text-red-600" data-testid="reg-error">
@@ -120,7 +120,7 @@ export default function RegisterPage() {
         </form>
 
         <p className="mt-6 text-sm text-zinc-600">
-          Already buzzing?{" "}
+          Already have an account?{" "}
           <Link to="/login" className="font-bold text-black underline" data-testid="goto-login">
             Sign in
           </Link>

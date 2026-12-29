@@ -39,11 +39,10 @@ export default function LoginPage() {
         <div className="relative z-10 max-w-lg">
           <HiveLogo variant="white" className="mb-10" />
           <h1 className="font-display text-6xl text-white font-bold leading-[0.95] tracking-tight">
-            The hive for <span className="bg-[#FACC15] text-black px-2">car people.</span>
+            A place for <span className="bg-[#FACC15] text-black px-2">car people.</span>
           </h1>
           <p className="text-zinc-300 mt-6 text-lg leading-relaxed">
-            Post your build, find the next meet, and get straight answers from real mechanics. No
-            algorithms. No noise. Just the gearheads.
+            Share your build, find local meets, and message mechanics for advice.
           </p>
           <div className="mt-10 grid grid-cols-3 gap-3">
             {[
@@ -69,12 +68,12 @@ export default function LoginPage() {
             <HiveLogo />
           </div>
           <h2 className="font-display text-4xl font-bold tracking-tight">Welcome back.</h2>
-          <p className="text-zinc-600 mt-2">Sign in to keep up with the hive.</p>
+          <p className="text-zinc-600 mt-2">Sign in to see your feed and messages.</p>
 
           <div className="mt-8 p-4 rounded-xl bg-black text-white border-2 border-black">
             <p className="text-xs uppercase tracking-wider font-bold text-[#FACC15]">Just looking around?</p>
             <p className="text-sm text-zinc-300 mt-1">
-              Jump into a demo account with sample builds, meets and mechanic chats. No sign-up.
+              Explore sample posts, meets, and messages without creating an account.
             </p>
             <button
               type="button"
@@ -129,7 +128,7 @@ export default function LoginPage() {
           </form>
 
           <p className="mt-6 text-sm text-zinc-600">
-            New to the hive?{" "}
+            New to DriveHive?{" "}
             <Link to="/register" className="font-bold text-black underline" data-testid="goto-register">
               Create an account
             </Link>

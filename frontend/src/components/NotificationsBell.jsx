@@ -104,7 +104,7 @@ export function NotificationsBell() {
             {items.length === 0 && (
               <div className="p-6 text-center text-sm text-zinc-500">
                 <BellRinging size={28} className="mx-auto mb-2 opacity-40" />
-                No notifications yet. Go make some noise in the hive.
+                No notifications yet.
               </div>
             )}
             {items.map((n) => {

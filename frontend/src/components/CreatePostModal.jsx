@@ -127,7 +127,7 @@ export function CreatePostModal({ open, onClose, onCreated, mode = "post" }) {
             <textarea
               data-testid="caption-input"
               className="hive-input min-h-[90px] resize-none"
-              placeholder="Tell the hive about your ride…"
+              placeholder="Write a caption…"
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
             />

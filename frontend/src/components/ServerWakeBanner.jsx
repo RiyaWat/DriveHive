@@ -29,7 +29,7 @@ export function ServerWakeBanner() {
       <div className="text-sm leading-snug">
         <p className="font-bold">Waking up the server (~30s)…</p>
         <p className="text-zinc-300 text-xs mt-0.5">
-          DriveHive runs on a free server that naps when nobody's around. Hang tight, it'll load on its own.
+          The server may take a moment to start after a period of inactivity.
         </p>
       </div>
     </div>

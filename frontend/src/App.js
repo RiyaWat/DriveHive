@@ -21,7 +21,7 @@ import ProfilePage from "./pages/ProfilePage";
 function Loading() {
   return (
     <div className="min-h-screen flex items-center justify-center">
-      <div className="font-display text-2xl font-bold animate-pulse">Loading the hive…</div>
+      <div className="font-display text-2xl font-bold animate-pulse">Loading…</div>
     </div>
   );
 }

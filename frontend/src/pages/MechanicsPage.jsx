@@ -25,13 +25,12 @@ export default function MechanicsPage() {
   return (
     <div className="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 pb-24" data-testid="mechanics-page">
       <div className="mb-6">
-        <p className="text-xs uppercase tracking-[0.2em] font-bold text-zinc-500">Ask a pro</p>
+        <p className="text-xs uppercase tracking-[0.2em] font-bold text-zinc-500">Mechanic directory</p>
         <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight">
-          Talk to <span className="bg-[#FACC15] px-2">real mechanics</span>
+          Find a <span className="bg-[#FACC15] px-2">mechanic</span>
         </h1>
         <p className="text-zinc-600 mt-2 max-w-xl">
-          Quick questions about that misfire, weird idle, or build path? Get straight answers, no
-          dealership runaround.
+          Browse mechanics by specialty and send them a question about your car.
         </p>
       </div>
 

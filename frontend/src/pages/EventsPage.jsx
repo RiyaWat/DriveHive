@@ -207,12 +207,12 @@ export default function EventsPage({ openEvent }) {
     <div className="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 pb-24" data-testid="events-page">
       <div className="flex items-end justify-between mb-6 gap-4 flex-wrap">
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] font-bold text-zinc-500">Live & upcoming</p>
+          <p className="text-xs uppercase tracking-[0.2em] font-bold text-zinc-500">Upcoming events</p>
           <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight">
             Car meets <span className="bg-[#FACC15] px-2">near you</span>
           </h1>
           <p className="text-zinc-600 mt-2 max-w-xl">
-            Cars & coffee, track days, midnight runs. Only what the hive is actually rolling to.
+            Browse car meets, track days, and other local events.
           </p>
         </div>
         <button

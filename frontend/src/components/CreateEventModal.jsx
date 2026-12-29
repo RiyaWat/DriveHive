@@ -115,7 +115,7 @@ export function CreateEventModal({ open, onClose, onCreated }) {
           <textarea
             data-testid="event-desc-input"
             className="hive-input min-h-[80px] resize-none"
-            placeholder="Tell the hive what to expect…"
+            placeholder="Add details about the meet…"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
           />

@@ -226,11 +226,11 @@ export default function FeedPage({ openCreate, openStory }) {
         currentUserId={user?.id}
       />
       <div className="px-0 sm:px-2 mt-2 sm:mt-6">
-        {loading && <p className="p-6 text-center text-zinc-500">Loading the hive…</p>}
+        {loading && <p className="p-6 text-center text-zinc-500">Loading your feed…</p>}
         {!loading && posts.length === 0 && (
           <div className="border-2 border-dashed border-zinc-200 rounded-xl p-10 text-center mt-4 mx-3">
-            <p className="font-display text-2xl font-bold">The hive is quiet.</p>
-            <p className="text-zinc-600 mt-1">Be the first to drop a build today.</p>
+            <p className="font-display text-2xl font-bold">No posts yet.</p>
+            <p className="text-zinc-600 mt-1">Share your first post with the community.</p>
             <button onClick={openCreate} className="btn-yellow mt-4" data-testid="empty-create-btn">
               <Plus size={16} weight="bold" className="inline -mt-0.5 mr-1" /> Create a post
             </button>
